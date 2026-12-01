@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1
+
+- Fix: the Zendure firmware's low-battery recharge (an empty unit charging
+  itself at 2400 W back to 10%) no longer stops battery control while the plan
+  holds the battery (manual at 0 W). 0.6.4 only tolerated it outside manual
+  mode, but live plans hold in manual at 0 W, so the stop still tripped. A
+  unit charging past the cap while the agent commands a charge still stops
+  control.
+
 ## 0.7.0
 
 - Mains guard: the agent keeps battery charging from overloading your main

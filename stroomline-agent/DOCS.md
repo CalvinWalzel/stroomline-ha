@@ -55,7 +55,8 @@ Stroomline, the agent carries out the plan through the zendure_ha Manager:
 - If a unit reports more than 1000 W twice in a row, it stops control, sets the
   Manager to `smart_discharging` (never charges) and refuses commands until
   you restart the app. Not when a unit at 12% charge or less charges faster
-  while the agent isn't charging manually: that's the Zendure firmware
+  while the agent isn't commanding a charge (a planned hold at 0 W counts as
+  not charging): that's the Zendure firmware
   recharging an empty unit to its minimum at 2400 W, which the Manager can't
   stop. The agent logs a warning for that instead.
 
