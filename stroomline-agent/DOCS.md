@@ -14,6 +14,9 @@ Connects this Home Assistant to [Stroomline](https://stroomline.pixelhub.nl), th
 
 - Reads the entities chosen under Household → Agents (entity mapping) and sends
   1-minute aggregates. Cars are reported as home/away only, never coordinates.
+- Reads hourly energy from Home Assistant's long-term statistics when
+  Stroomline asks (0.8.0+), such as myVAILLANT's heat pump electricity for
+  heating and hot water. Only energy statistics, read-only.
 - Answers `ping` commands. Without battery or EV control (below) it doesn't change anything in Home Assistant.
 - If the token is revoked in Stroomline, the agent disconnects, logs it and
   shows a new pairing code.

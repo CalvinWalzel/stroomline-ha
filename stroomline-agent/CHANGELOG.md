@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0
+
+- Heat pump energy: Stroomline can now read the hourly energy that
+  integrations keep in Home Assistant's long-term statistics, such as
+  myVAILLANT's electricity for heating and hot water. The agent lists your
+  energy statistics (only ones with an energy unit, or imported by an
+  integration) and sends the hourly values Stroomline asks for, so the app
+  can show heating apart from the rest of the house. Read-only: nothing in
+  Home Assistant or on the heat pump changes. No new options.
+
 ## 0.7.1
 
 - Fix: the Zendure firmware's low-battery recharge (an empty unit charging
