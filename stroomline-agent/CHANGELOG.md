@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0
+
+- Pause from Home Assistant: the agent creates the toggle helper
+  `input_boolean.stroomline_battery_pause`. While it's on, the agent holds
+  the Zendure Manager on `smart_discharging` (never charges), ends a running
+  Charge now and refuses new ones. Turn it off and the agent follows
+  Stroomline's plan again, without a restart. Meant for the automation that
+  warns when a zendure_ha update removed the local 800 W patch: before, the
+  agent switched the Manager back to manual within minutes. The heartbeat
+  sensor has a new `pause` attribute with the reason.
+- Patch check: when a unit's `number.<unit>_input_limit` (the charge setpoint
+  the Manager writes) goes above 800 W, the 800 W patch is gone. The agent
+  pauses right away and turns the pause switch on, so it stays paused until
+  you turn it off after re-applying the patch. Turn it off with
+  **battery_patch_check**.
+- The agent waits for Home Assistant's states after (re)connecting before it
+  writes the battery, so it knows about a pause first.
+- New options: **battery_pause_entity**, **battery_patch_check**.
+
 ## 0.8.0
 
 - Heat pump energy: Stroomline can now read the hourly energy that

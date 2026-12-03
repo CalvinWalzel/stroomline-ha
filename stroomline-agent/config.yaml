@@ -1,5 +1,5 @@
 name: Stroomline Agent
-version: "0.8.0"
+version: "0.9.0"
 slug: stroomline_agent
 description: Connects Home Assistant to Stroomline, the home energy planner.
 url: https://github.com/CalvinWalzel/stroomline-ha
@@ -9,7 +9,8 @@ init: false
 startup: application
 boot: auto
 # Home Assistant API: reads states; writes only with battery_control on
-# (Zendure Manager mode/power), ev_control on (Zaptec charging switch and
+# (Zendure Manager mode/power, creating and turning on the pause helper
+# input_boolean.stroomline_battery_pause), ev_control on (Zaptec charging switch and
 # phases, car charge current on fallback), a heartbeat sensor for either, and
 # the watchdog automation (id stroomline_watchdog) while either is on.
 homeassistant_api: true
@@ -24,6 +25,8 @@ options:
   influxdb_password: ""
   battery_control: false
   battery_units: 3
+  battery_pause_entity: input_boolean.stroomline_battery_pause
+  battery_patch_check: true
   ev_control: false
   ev_charging_entity: switch.gpn006745_charging
   ev_phase_entity: number.westerloane_29_3_to_1_phase_switch_current
@@ -44,6 +47,8 @@ schema:
   influxdb_password: password?
   battery_control: bool
   battery_units: int(1,10)
+  battery_pause_entity: str
+  battery_patch_check: bool
   ev_control: bool
   ev_charging_entity: str
   ev_phase_entity: str

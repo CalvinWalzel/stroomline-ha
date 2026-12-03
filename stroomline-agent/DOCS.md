@@ -63,6 +63,35 @@ Stroomline, the agent carries out the plan through the zendure_ha Manager:
   recharging an empty unit to its minimum at 2400 W, which the Manager can't
   stop. The agent logs a warning for that instead.
 
+### Pausing battery control from Home Assistant
+
+The agent creates a toggle helper **`input_boolean.stroomline_battery_pause`**
+("Stroomline battery pause") when battery control is on and it doesn't exist
+yet. While it's **on**, the agent:
+
+- puts the Manager on `smart_discharging` (never charges) and keeps it there,
+- ends a running **Charge now** and refuses new ones,
+- keeps receiving Stroomline's plans, so it follows the plan again as soon as
+  the switch goes **off**. No app restart needed.
+
+The heartbeat sensor shows why in its `pause` attribute (and `mode` is
+`smart_discharging`), and Stroomline shows it on Home and sends a push.
+
+Turn it on from an automation with `input_boolean.turn_on`, for example when a
+zendure_ha update removed the local 800 W patch, and off (by hand, or
+`input_boolean.turn_off`) once the patch is back. Use another helper with
+**battery_pause_entity**.
+
+The agent also checks the patch itself (**battery_patch_check**, on by
+default). The Manager writes each unit's charge setpoint to its
+`number.<unit>_input_limit` entity; with the patch that's never more than
+800 W. When a unit's input limit reads more than 820 W, the agent pauses at
+once and turns the pause switch on, so control stays paused (also across an
+app restart) until you turn the switch off. A unit at 12% charge or less is
+exempt while the agent isn't commanding a charge (the firmware's own
+recharge, see above). If the switch can't be turned on, the pause lasts until
+the app restarts.
+
 The agent also guards the main fuse while it charges the battery (mains
 guard). Stroomline's plan already keeps house, car and battery under the
 fuse, but on 15-minute forecasts, so an oven or heater switching on mid-charge
