@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1
+
+- Mains guard: a phase whose current stays the same keeps counting. Home
+  Assistant only reports changes, and the Tibber Pulse reports whole amps,
+  so a steady phase used to drop out after 5 minutes. The guard could then
+  restart grid charging while that phase was still near the fuse. Now each
+  phase's last reading counts while the meter reports on any phase, until
+  its sensor goes unavailable. When all phases go quiet the guard uses the
+  grid total, as before. No new options.
+
 ## 0.9.0
 
 - Pause from Home Assistant: the agent creates the toggle helper
