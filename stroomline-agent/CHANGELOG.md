@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.2
+
+- The agent tells Stroomline right away when the mains guard stops or
+  resumes battery charging. Before, the app only heard about it when the
+  agent reconnected, so it could keep saying the battery waits for room on
+  the main fuse after charging had resumed. No new options.
+
 ## 0.9.1
 
 - Mains guard: a phase whose current stays the same keeps counting. Home
