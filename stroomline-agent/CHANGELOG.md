@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.3
+
+- Security update: protocol-rack 0.23.0 → 0.23.1 (GHSA-rqf6-ghmm-r36j).
+  The agent only connects out to Stroomline and runs no web server, so it
+  was not exposed. No behaviour change, no new options.
+
 ## 0.9.2
 
 - The agent tells Stroomline right away when the mains guard stops or
