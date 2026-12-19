@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.4
+
+- Maintenance: newer build tooling and test library (minitest 6), and the
+  agent no longer uses a sleep call that Async has deprecated. No behaviour
+  change, no new options. Installing it is optional.
+
 ## 0.9.3
 
 - Security update: protocol-rack 0.23.0 → 0.23.1 (GHSA-rqf6-ghmm-r36j).
